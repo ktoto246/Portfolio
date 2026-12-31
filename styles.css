@@ -321,3 +321,25 @@ h2 { font-size: clamp(2.05rem, 4.6vw, 3.45rem); line-height: 1.03; letter-spacin
   .button, .filters button, .case-link span { transition: none; }
   .case-link:hover span { transform: none; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+
+  ::view-transition-old(root) {
+    animation: page-leave 220ms ease-out both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-arrive 220ms ease-out both;
+  }
+}
+
+@keyframes page-leave {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes page-arrive {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

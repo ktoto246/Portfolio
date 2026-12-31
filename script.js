@@ -6,6 +6,16 @@ try {
   }
 } catch {}
 
+let isPageTransitioning = false;
+
+window.addEventListener('pagereveal', (event) => {
+  if (!event.viewTransition) return;
+
+  isPageTransitioning = true;
+  const finish = () => { isPageTransitioning = false; };
+  event.viewTransition.finished.then(finish, finish);
+});
+
 document.addEventListener('DOMContentLoaded', () => {
   const themeToggle = document.querySelector('.theme-toggle');
   const themeLabel = themeToggle.querySelector('.theme-label');
@@ -35,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const entrances = new Map();
 
   function animateEntrance(element, delay) {
-    if (reducedMotion.matches || typeof element.animate !== 'function') return;
+    if (isPageTransitioning || reducedMotion.matches || typeof element.animate !== 'function') return;
 
     entrances.get(element)?.cancel();
     const entrance = element.animate([
