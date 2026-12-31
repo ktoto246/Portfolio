@@ -15,6 +15,8 @@
   --feature-tint: #cebefb;
   --focus: #d9efaa;
   --selection: #4d405f;
+  --hero-color: #191a25;
+  --hero-image: url("assets/developer-night.webp");
   --content-width: 1190px;
   font-family: "Segoe UI", Arial, sans-serif;
   background: var(--canvas);
@@ -40,6 +42,8 @@
   --feature-tint: #4b3575;
   --focus: #5d41a2;
   --selection: #decef8;
+  --hero-color: #e8e2db;
+  --hero-image: url("assets/developer-day.webp");
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -47,7 +51,6 @@ html { scroll-behavior: smooth; }
 body, h1, h2, h3, p, figure, dl, dd { margin: 0; }
 a { color: inherit; text-underline-offset: .22em; }
 button { font: inherit; }
-img { display: block; max-width: 100%; }
 [hidden] { display: none !important; }
 ::selection { background: var(--selection); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
@@ -105,8 +108,12 @@ img { display: block; max-width: 100%; }
   font-weight: 750;
 }
 .hero p { max-width: 37ch; margin-block: 25px 27px; font-size: clamp(1.06rem, 1.7vw, 1.22rem); line-height: 1.55; color: var(--muted); }
-.hero-art { position: relative; overflow: hidden; aspect-ratio: 1.48; background: #191a25; border: 1px solid var(--line); border-radius: 12px; }
-.hero-art img { width: 100%; height: 100%; object-fit: cover; }
+.hero-art {
+  aspect-ratio: 1.48;
+  background: var(--hero-color) var(--hero-image) center / cover no-repeat;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
 
 .button {
   display: inline-flex;
