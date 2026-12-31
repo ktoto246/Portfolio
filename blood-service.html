@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Информационная система центра донорства для учёта доноров, донаций, результатов исследований и движения компонентов крови.">
+  <meta name="theme-color" content="#11121a">
+  <title>Служба крови — Кирилл Шепелев</title>
+  <script src="script.js?v=project-stories"></script>
+  <link rel="stylesheet" href="styles.css?v=project-stories">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Blood-Donation-Service">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study case-desktop">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Дипломный проект · WPF</p>
+        <h1 id="case-title">Служба крови</h1>
+        <p class="case-intro">Информационная система центра донорства для учёта доноров, донаций, результатов исследований и движения компонентов крови.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Blood-Donation-Service">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>Как проследить партию</h2>
+        <ol role="list">
+          <li><div><strong>Найти донацию</strong><p>Открыть запись о доноре и зарегистрированной донации.</p></div></li>
+          <li><div><strong>Проверить компонент</strong><p>Посмотреть номер партии, место хранения и текущий статус.</p></div></li>
+          <li><div><strong>Учесть выдачу</strong><p>Зафиксировать выдачу или списание и проверить запись в системе.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose"><p>Для каждой партии компонентов важно видеть, из какой донации она получена, где хранится и какой у неё статус. Система связывает эти записи, чтобы сотрудники могли проверить историю партии и отразить её выдачу или списание.</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что я реализовал</h2>
+      <div class="case-modules case-rows">
+        <div class="case-module">
+          <h3>Учёт донорства</h3>
+          <div>
+            <p>Карточки доноров, медицинские осмотры, журнал донаций и связанные лабораторные записи.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/WpfApp1/WpfApp1/Pages/DonationsPage.xaml.cs">Код журнала донаций <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Компоненты и хранение</h3>
+          <div>
+            <p>Реестр партий, сведения о месте хранения и отдельный журнал карантина плазмы.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/WpfApp1/WpfApp1/Pages/BloodComponentsPage.xaml.cs">Код склада компонентов <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/WpfApp1/WpfApp1/Pages/PlasmaQuarantinePage.xaml.cs">Код журнала карантина <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Выдача и отчёты</h3>
+          <div>
+            <p>Регистрация выдачи или списания компонентов, учёт получателей и выгрузка данных в Excel.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/WpfApp1/WpfApp1/Pages/ComponentIssuesPage.xaml">Экран выдачи <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Интерфейс</dt><dd>C#, WPF и XAML</dd></div>
+        <div><dt>Данные</dt><dd>.NET 8, EF Core и SQL Server</dd></div>
+        <div><dt>Выгрузка</dt><dd>ClosedXML</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/README.md">README проекта <span aria-hidden="true">↗</span></a>
+      <a class="case-next" href="messenger.html"><span>Следующий проект</span> Messenger <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>

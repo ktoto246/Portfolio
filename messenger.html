@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Мессенджер, который мы разрабатываем вдвоём. В проекте есть личные и групповые чаты, обмен сообщениями в реальном времени и локальный кэш.">
+  <meta name="theme-color" content="#11121a">
+  <title>Messenger — Кирилл Шепелев</title>
+  <script src="script.js?v=project-stories"></script>
+  <link rel="stylesheet" href="styles.css?v=project-stories">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Messenger">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study case-mobile">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Совместный проект · Flutter и ASP.NET Core</p>
+        <h1 id="case-title">Messenger</h1>
+        <p class="case-intro">Мессенджер, который мы разрабатываем вдвоём. В проекте есть личные и групповые чаты, обмен сообщениями в реальном времени и локальный кэш.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Messenger">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>Как устроен обмен</h2>
+        <ol role="list">
+          <li><div><strong>Клиент</strong><p>Flutter показывает чаты и историю, даёт создать группу и отправить сообщение.</p></div></li>
+          <li><div><strong>Сервер</strong><p>ASP.NET Core обрабатывает запросы, а SignalR передаёт события в чат.</p></div></li>
+          <li><div><strong>Локальный кэш</strong><p>Клиент хранит загруженные чаты и сообщения в Hive.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose"><p>Мобильному клиенту нужно получать события чата сразу и показывать уже загруженную историю при повторном открытии. В проекте эту задачу решают клиент Flutter, сервер ASP.NET Core и локальное хранилище Hive.</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что мы реализовали</h2>
+      <div class="case-modules case-rows">
+        <div class="case-module">
+          <h3>Живые события в чате</h3>
+          <div>
+            <p>SignalR передаёт события, например набор текста и прочтение сообщения, участникам соответствующего чата.</p>
+            <a href="https://github.com/ktoto246/Messenger/blob/main/api/WebApplication1/Hubs/ChatHub.cs">Код SignalR-хаба <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Групповые чаты и интерфейс</h3>
+          <div>
+            <p>Экран создания группы, личные и групповые переписки и тёмная тема на клиенте.</p>
+            <a href="https://github.com/ktoto246/Messenger/blob/main/messenger/lib/screens/create_group_screen.dart">Код создания группы <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>История и кэш</h3>
+          <div>
+            <p>Клиент сохраняет чаты и сообщения в Hive. Сервер работает с SQL Server через Entity Framework Core.</p>
+            <a href="https://github.com/ktoto246/Messenger/blob/main/messenger/lib/services/chat_service.dart">Код сервиса чатов <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Клиент</dt><dd>Flutter и Dart</dd></div>
+        <div><dt>Сервер</dt><dd>ASP.NET Core и SignalR</dd></div>
+        <div><dt>Хранение</dt><dd>SQL Server, EF Core и Hive</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Messenger/blob/main/README.md">README проекта <span aria-hidden="true">↗</span></a>
+      <a class="case-next" href="inventory.html"><span>Следующий проект</span> Инвентаризация оборудования <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>

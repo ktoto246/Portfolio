@@ -31,6 +31,45 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch {}
   });
 
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const entrances = new Map();
+
+  function animateEntrance(element, delay) {
+    if (reducedMotion.matches || typeof element.animate !== 'function') return;
+
+    entrances.get(element)?.cancel();
+    const entrance = element.animate([
+      { opacity: .58, transform: 'translateY(10px)' },
+      { opacity: 1, transform: 'translateY(0)' },
+    ], { duration: 360, delay, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'backwards' });
+
+    entrances.set(element, entrance);
+    entrance.finished.catch(() => {}).then(() => {
+      if (entrances.get(element) === entrance) entrances.delete(element);
+    });
+  }
+
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) {
+      for (const entrance of entrances.values()) entrance.cancel();
+    }
+  });
+
+  let observer;
+  if ('IntersectionObserver' in window) {
+    observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter((entry) => entry.isIntersecting && !entry.target.hidden);
+      visible.forEach(({ target }, index) => {
+        animateEntrance(target, Math.min(index, 3) * 45);
+        observer.unobserve(target);
+      });
+    }, { threshold: .13 });
+
+    for (const element of document.querySelectorAll('.hero > *, .featured, .project-row, .about, .case-hero > *, .case-section')) {
+      observer.observe(element);
+    }
+  }
+
   const filters = document.querySelector('.filters');
   if (!filters) return;
 
@@ -57,5 +96,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     status.textContent = `${button.textContent}. Показано проектов: ${visibleCount}.`;
+
+    if (!reducedMotion.matches) {
+      const visibleProjects = projects.filter((project) => {
+        if (project.hidden) return false;
+        const { top, bottom } = project.getBoundingClientRect();
+        return bottom > 0 && top < innerHeight;
+      });
+      visibleProjects.forEach((project, index) => {
+        observer?.unobserve(project);
+        animateEntrance(project, Math.min(index, 3) * 35);
+      });
+    }
   });
 });

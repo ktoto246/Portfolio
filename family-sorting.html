@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Прототип рабочего места гипермаркета для приёмки партий, сортировки товаров и учёта потерь.">
+  <meta name="theme-color" content="#11121a">
+  <title>Семейный — Кирилл Шепелев</title>
+  <script src="script.js?v=project-stories"></script>
+  <link rel="stylesheet" href="styles.css?v=project-stories">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Sites/tree/main/supermarket-sorting">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study case-web">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Веб-прототип · React и TypeScript</p>
+        <h1 id="case-title">Семейный</h1>
+        <p class="case-intro">Прототип рабочего места гипермаркета для приёмки партий, сортировки товаров и учёта потерь.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Sites/tree/main/supermarket-sorting">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>Маршрут партии</h2>
+        <ol role="list">
+          <li><div><strong>Принять партию</strong><p>Найти товар в каталоге и зарегистрировать поступление.</p></div></li>
+          <li><div><strong>Отсортировать товар</strong><p>Распределить количество по категориям качества на рабочем месте сортировщика.</p></div></li>
+          <li><div><strong>Оформить результат</strong><p>Сформировать акт или проверить результат в сводке.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose"><p>Одну поставку можно разделить на годный товар, уценку и брак. Эти результаты нужны сотрудникам склада для решений по партии, а руководителю — для сводки потерь. Прототип показывает, как эти шаги выглядят в одном интерфейсе на демонстрационных данных.</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что я реализовал</h2>
+      <div class="case-modules case-rows">
+        <div class="case-module">
+          <h3>Приёмка и рабочее место сортировщика</h3>
+          <div>
+            <p>Каталог товаров и поставщиков, журнал партий, поиск по штрихкоду и ввод результатов сортировки.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/src/components/SortingStationView.tsx">Код экрана сортировки <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Акты и аналитика</h3>
+          <div>
+            <p>Формирование актов ТОРГ-15/16, учёт уценки и брака, сводка по результатам сортировки.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/src/components/ActsView.tsx">Код актов <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Локальная демонстрация</h3>
+          <div>
+            <p>Состояние сохраняется в localStorage. Переключение сотрудников показывает разные разделы интерфейса. В репозитории описан экспорт автономной HTML-версии.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/README.md">README прототипа <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Интерфейс</dt><dd>React и TypeScript</dd></div>
+        <div><dt>Сборка и стили</dt><dd>Vite и Tailwind CSS</dd></div>
+        <div><dt>Хранение</dt><dd>localStorage</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/README.md">README проекта <span aria-hidden="true">↗</span></a>
+      <a class="case-next" href="grain-base.html"><span>Следующий проект</span> Хлебная база <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>

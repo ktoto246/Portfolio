@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Учет приёмки и хранения зерна, лабораторных исследований и услуг хлебной базы.">
+  <meta name="theme-color" content="#11121a">
+  <title>Хлебная база — Кирилл Шепелев</title>
+  <script src="script.js?v=project-stories"></script>
+  <link rel="stylesheet" href="styles.css?v=project-stories">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Grain-Storage-and-Laboratory">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study case-desktop">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Дипломный проект · WPF</p>
+        <h1 id="case-title">Хлебная база</h1>
+        <p class="case-intro">Учет приёмки и хранения зерна, лабораторных исследований и услуг хлебной базы.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Grain-Storage-and-Laboratory">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>От взвешивания до анализа</h2>
+        <ol role="list">
+          <li><div><strong>Внести данные о партии</strong><p>Выбрать клиента, культуру и склад, указать вес брутто и тару.</p></div></li>
+          <li><div><strong>Проверить склад</strong><p>Приложение вычисляет вес нетто и проверяет, хватит ли места в хранилище.</p></div></li>
+          <li><div><strong>Сохранить анализ</strong><p>Лаборатория фиксирует результаты проверки по зарегистрированной партии.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose"><p>Зерно поступает партиями. Для каждой нужно сохранить клиента, культуру, вес и склад, а затем связать поступление с результатами лаборатории. Так весовая, лаборатория и сотрудники базы могут работать с одними и теми же записями.</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что я реализовал</h2>
+      <div class="case-modules case-rows">
+        <div class="case-module">
+          <h3>Партии и загрузка складов</h3>
+          <div>
+            <p>Регистрация партий, расчёт веса нетто и проверка вместимости склада при добавлении записи.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/WpfApp1/WpfApp1/Pages/BatchesPage.xaml.cs">Код учёта партий <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Лабораторный журнал</h3>
+          <div>
+            <p>Ввод результатов анализа по партиям, редактирование записей и выгрузка в Excel.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/WpfApp1/WpfApp1/Pages/LabTestsPage.xaml.cs">Код лабораторного журнала <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Услуги и рабочие панели</h3>
+          <div>
+            <p>Справочники клиентов и сотрудников, учёт оказанных услуг и отдельные панели для разных ролей.</p>
+            <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/WpfApp1/WpfApp1/Pages/RenderedServicesPage.xaml">Экран оказанных услуг <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Интерфейс</dt><dd>C#, WPF и XAML</dd></div>
+        <div><dt>Данные</dt><dd>.NET 8, EF Core и SQL Server</dd></div>
+        <div><dt>Отчёты</dt><dd>EPPlus и LiveCharts</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/README.md">README проекта <span aria-hidden="true">↗</span></a>
+      <a class="case-next" href="blood-service.html"><span>Следующий проект</span> Служба крови <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>

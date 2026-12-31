@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Система для агропредприятия, которая связывает заявки на ремонт, работу механиков и склад запчастей.">
+  <meta name="theme-color" content="#11121a">
+  <title>АгроСервис — Кирилл Шепелев</title>
+  <script src="script.js?v=project-stories"></script>
+  <link rel="stylesheet" href="styles.css?v=project-stories">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Sites/tree/main/agro-service">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study case-web">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Веб-приложение · ASP.NET Core MVC</p>
+        <h1 id="case-title">АгроСервис</h1>
+        <p class="case-intro">Система для агропредприятия, которая связывает заявки на ремонт, работу механиков и склад запчастей.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Sites/tree/main/agro-service">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>Как проходит ремонт</h2>
+        <ol role="list">
+          <li><div><strong>Создать заявку</strong><p>Зафиксировать неисправность и выбрать технику.</p></div></li>
+          <li><div><strong>Оформить заказ-наряд</strong><p>Назначить механика, описать работы и указать необходимые детали.</p></div></li>
+          <li><div><strong>Закрыть работу</strong><p>Отметить выполненные операции и учтённые запчасти.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose"><p>Нужно понимать, какая техника требует обслуживания, кто будет её ремонтировать и есть ли нужные детали. В приложении эти сведения связаны с карточкой машины и заказ-нарядом, поэтому по ним можно проследить ход работы.</p></div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что я реализовал</h2>
+      <div class="case-modules case-rows">
+        <div class="case-module">
+          <h3>Реестр техники и регламенты</h3>
+          <div>
+            <p>Карточки машин с историей обслуживания и отдельный раздел регламентов ТО.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/agro-service/WebApplication1/WebApplication1/Controllers/EquipmentController.cs">Код реестра <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/ktoto246/Sites/blob/main/agro-service/WebApplication1/WebApplication1/Controllers/MaintenanceController.cs">Регламенты ТО <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Заявки и работа механиков</h3>
+          <div>
+            <p>Из заявки можно создать заказ-наряд. У наряда есть журнал работ и отдельное состояние ожидания запчастей.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/agro-service/WebApplication1/WebApplication1/Controllers/WorkOrdersController.cs">Логика заказ-нарядов <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <div class="case-module">
+          <h3>Запчасти и закупки</h3>
+          <div>
+            <p>Каталог деталей, партии на складе, закупки, приёмка и корректировка остатков.</p>
+            <a href="https://github.com/ktoto246/Sites/blob/main/agro-service/WebApplication1/WebApplication1/Controllers/InventoryController.cs">Код складского учёта <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Интерфейс</dt><dd>ASP.NET Core MVC, Razor, Bootstrap</dd></div>
+        <div><dt>Данные</dt><dd>EF Core и SQLite</dd></div>
+        <div><dt>Роли</dt><dd>ASP.NET Core Identity</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Sites/blob/main/agro-service/README.md">README проекта <span aria-hidden="true">↗</span></a>
+      <a class="case-next" href="family-sorting.html"><span>Следующий проект</span> Семейный <span aria-hidden="true">→</span></a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>
