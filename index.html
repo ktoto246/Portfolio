@@ -6,15 +6,8 @@
   <meta name="description" content="Портфолио Кирилла Шепелева. Десктопные, веб- и мобильные проекты на C#, .NET и Flutter.">
   <meta name="theme-color" content="#11121a">
   <title>Кирилл Шепелев — портфолио разработчика</title>
-  <script>
-    try {
-      if (localStorage.getItem('portfolio-theme') === 'light') {
-        document.documentElement.dataset.theme = 'light';
-      }
-    } catch {}
-  </script>
-  <link rel="stylesheet" href="styles.css?v=day-art">
-  <script src="script.js" defer></script>
+  <script src="script.js?v=inventory"></script>
+  <link rel="stylesheet" href="styles.css?v=inventory">
 </head>
 <body>
   <a class="skip" href="#main">К содержимому</a>
@@ -60,7 +53,10 @@
             <p class="project-type">Дипломный проект · WPF</p>
             <h3 id="inventory-title">Система инвентаризации оборудования</h3>
             <p class="project-stack">C# <span>·</span> .NET 8 <span>·</span> EF Core <span>·</span> SQL Server</p>
-            <a class="button button-outline" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">Посмотреть проект <span aria-hidden="true">↗</span></a>
+            <div class="featured-actions">
+              <a class="button button-outline" href="inventory.html">Подробнее о проекте <span aria-hidden="true">→</span></a>
+              <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">GitHub <span aria-hidden="true">↗</span></a>
+            </div>
           </div>
           <dl class="feature-details">
             <div><dt>Учёт техники</dt><dd>Реестр оборудования, категории и статусы.</dd></div>

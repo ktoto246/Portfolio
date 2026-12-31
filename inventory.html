@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Дипломный проект Кирилла Шепелева на WPF. Реестр оборудования, история перемещений и ремонтов, аналитика и выгрузка в Excel.">
+  <meta name="theme-color" content="#11121a">
+  <title>Система инвентаризации оборудования — Кирилл Шепелев</title>
+  <script src="script.js?v=inventory"></script>
+  <link rel="stylesheet" href="styles.css?v=inventory">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="index.html" aria-label="Кирилл Шепелев, главная страница">КШ<span>.</span></a>
+    <nav aria-label="Навигация">
+      <a href="index.html#projects">Проекты</a>
+      <a href="index.html#about">Обо мне</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Technical-Equipment-Management">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="shell case-study">
+    <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+
+    <section class="case-hero" aria-labelledby="case-title">
+      <div>
+        <p class="project-type">Дипломный проект · Приложение для Windows</p>
+        <h1 id="case-title">Система инвентаризации оборудования</h1>
+        <p class="case-intro">Реестр техники для организации. В нём можно проверить, где находится оборудование, за кем оно закреплено, когда его ремонтировали и сколько стоил ремонт.</p>
+        <a class="button button-primary" href="https://github.com/ktoto246/Course-Projects/tree/main/WPF/Diploma-Technical-Equipment-Management">Исходный код <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="case-flow">
+        <h2>Как оформить передачу техники</h2>
+        <ol>
+          <li><div><strong>Найти оборудование</strong><p>Найти запись по инвентарному номеру и проверить текущий кабинет и ответственного.</p></div></li>
+          <li><div><strong>Оформить перемещение</strong><p>Указать дату, получателя и новый кабинет. Система обновит данные в реестре.</p></div></li>
+          <li><div><strong>Сверить историю</strong><p>Проверить запись в журнале перемещений или выгрузить журнал в Excel.</p></div></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="task-title">
+      <h2 id="task-title">Задача</h2>
+      <div class="case-prose">
+        <p>У инвентарного номера должно быть одно место в реестре, но кабинет, ответственный и состояние техники меняются. Текущая запись должна показывать, где оборудование сейчас, а журналы — что происходило с ним раньше.</p>
+        <p>Я связал реестр с журналами перемещений и ремонтов, чтобы при передаче техники можно было обновить её местоположение и сохранить историю операции.</p>
+      </div>
+    </section>
+
+    <section class="case-section" aria-labelledby="implementation-title">
+      <h2 id="implementation-title">Что я реализовал</h2>
+      <div class="case-modules">
+        <div class="case-module">
+          <h3>Реестр оборудования</h3>
+          <p>Карточки с инвентарным и серийным номерами, категорией, статусом, кабинетом и ответственным. Добавил поиск, фильтры по категории и статусу и проверку на повтор инвентарного номера. При списании запись остаётся в реестре со статусом «Списано».</p>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Pages/EquipmentsPage.xaml.cs">Код реестра <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-module">
+          <h3>Журналы перемещений и ремонтов</h3>
+          <p>При передаче журнал сохраняет операцию, а карточка получает новый кабинет, ответственного и статус. В журнале ремонтов фиксируются даты, неисправность, стоимость и отметка о гарантийном ремонте.</p>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Pages/MovementHistoryPage.xaml.cs">Код перемещений <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Pages/RepairHistoryPage.xaml.cs">Код ремонтов <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-module">
+          <h3>Аналитика и выгрузка</h3>
+          <p>Сделал графики затрат на ремонт по месяцам, отчёты по статусам и распределению техники, а также список оборудования с истекающей гарантией или сроком службы. Реестр и журналы можно выгружать в Excel.</p>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Pages/RepairCostsAnalyticsPage.xaml.cs">Код графика затрат <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Pages/DeadlinesAnalyticsPage.xaml.cs">Контроль сроков <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="case-module">
+          <h3>Справочники и доступ</h3>
+          <p>В интерфейсе есть вход и разные действия для просмотра и редактирования. Справочники сотрудников, подразделений и кабинетов связаны с реестром и журналами в базе данных.</p>
+          <a href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/WpfApp1/WpfApp1/Models/AppDbContext.cs">Модель данных <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-section case-stack" aria-labelledby="stack-title">
+      <h2 id="stack-title">Технологии</h2>
+      <dl>
+        <div><dt>Интерфейс</dt><dd>C#, WPF и XAML на .NET 8</dd></div>
+        <div><dt>Хранение данных</dt><dd>Entity Framework Core и SQL Server</dd></div>
+        <div><dt>Графики и Excel</dt><dd>LiveCharts и ClosedXML</dd></div>
+      </dl>
+    </section>
+
+    <div class="case-end">
+      <a class="button button-outline" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">README и инструкция запуска <span aria-hidden="true">↗</span></a>
+      <a class="case-back" href="index.html#projects"><span aria-hidden="true">←</span> Все проекты</a>
+    </div>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
+</body>
+</html>
