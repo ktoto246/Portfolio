@@ -154,6 +154,10 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.45rem); line-height: 1.04; letter-spacing
 .project-preview-small { width: 100%; }
 .project-preview-small img { aspect-ratio: 1.94; object-fit: cover; object-position: top; }
 .project-preview-small figcaption { border-bottom: 1px solid #2f1e572e; padding-inline: clamp(24px, 3vw, 38px); }
+.project-mobile { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; }
+.project-preview-phone { display: grid; justify-items: center; width: 100%; padding: 18px 18px 10px; background: #edc7bb; }
+.project-preview-phone a { width: min(100%, 186px); border-radius: 9px; overflow: hidden; }
+.project-preview-phone img { aspect-ratio: 690 / 1230; }
 .project-small .project-type { color: inherit; }
 .project-peach { background: #f7dfd3; color: #512b37; }
 .project-lime { background: #e5edc9; color: #2c3a25; }
@@ -222,7 +226,7 @@ h2 { font-size: clamp(2.1rem, 4.2vw, 3.45rem); line-height: 1.04; letter-spacing
   .hero-art { min-height: 0; aspect-ratio: 1.49; border-radius: 15px; }
   .section-heading { align-items: start; margin-bottom: 16px; }
   .filters button { min-height: 44px; padding-inline: 12px; }
-  .project-list, .featured, .about { grid-template-columns: minmax(0, 1fr); }
+  .project-list, .featured, .project-mobile, .about { grid-template-columns: minmax(0, 1fr); }
   .featured h3 { max-width: 18ch; }
   .collections { padding-block: 14px; }
   .about { margin-top: 45px; }
