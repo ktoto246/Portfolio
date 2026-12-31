@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Портфолио Кирилла Шепелева. Десктопные, веб- и мобильные проекты на C#, .NET и Flutter.">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Кирилл Шепелев — портфолио разработчика</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+  <header class="site-header shell" id="top">
+    <a class="brand" href="#top" aria-label="Кирилл Шепелев, начало страницы">КШ<span>.</span></a>
+    <nav aria-label="Навигация по сайту">
+      <a href="#projects">Проекты</a>
+      <a href="#about">Обо мне</a>
+    </nav>
+    <a class="header-github" href="https://github.com/ktoto246">GitHub <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="intro-title">
+      <div class="hero-copy">
+        <h1 id="intro-title">Кирилл<br>Шепелев<span>.</span></h1>
+        <p>Разрабатываю приложения на C# и .NET. Пишу веб-API на ASP.NET Core, собираю десктоп на WPF и мобильные клиенты на Flutter.</p>
+        <a class="button button-primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-art">
+        <img src="assets/developer-studio.webp" alt="Иллюстрация с ретрокомпьютером и цветными клавишами" width="960" height="640" fetchpriority="high">
+      </figure>
+    </section>
+
+    <section class="projects" id="projects" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Избранные проекты</h2>
+        <div class="filters" role="group" aria-label="Фильтр проектов" hidden>
+          <button type="button" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" data-filter="desktop" aria-pressed="false">Десктоп</button>
+          <button type="button" data-filter="web" aria-pressed="false">Веб</button>
+          <button type="button" data-filter="mobile" aria-pressed="false">Мобильные</button>
+        </div>
+      </div>
+      <p class="visually-hidden" id="filter-status" role="status"></p>
+
+      <div class="project-list">
+        <article class="featured project" data-category="desktop" aria-labelledby="inventory-title">
+          <div class="featured-copy">
+            <p class="project-type">Дипломный проект · WPF</p>
+            <h3 id="inventory-title">Система инвентаризации оборудования</h3>
+            <p>Реестр техники, история перемещений и ремонтов, анализ состояния и затрат. Отчёты можно выгружать в Excel.</p>
+            <ul class="tags" aria-label="Технологии"><li>C#</li><li>.NET 8</li><li>EF Core</li><li>SQL Server</li></ul>
+            <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">О проекте на GitHub <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="inventory-art" aria-label="Схема модулей системы инвентаризации" role="img">
+            <div class="diagram" aria-hidden="true">
+              <div class="diagram-card diagram-main"><i></i>Реестр техники</div>
+              <div class="diagram-line"></div>
+              <div class="diagram-branches">
+                <div class="diagram-card diagram-moves">Перемещения</div>
+                <div class="diagram-card diagram-repairs">Ремонты</div>
+              </div>
+              <div class="diagram-line"></div>
+              <div class="diagram-card diagram-report">Отчёты в Excel</div>
+            </div>
+          </div>
+        </article>
+
+        <article class="project project-small project-peach" data-category="mobile">
+          <p class="project-type">Мобильное приложение</p>
+          <h3>Messenger</h3>
+          <p>Совместная разработка мессенджера с групповыми чатами, локальным кэшем и обменом сообщениями в реальном времени.</p>
+          <ul class="tags" aria-label="Технологии"><li>Flutter</li><li>ASP.NET Core</li><li>SignalR</li></ul>
+          <a class="project-link" href="https://github.com/ktoto246/Messenger#readme">Репозиторий Messenger <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project project-small project-lime" data-category="web">
+          <p class="project-type">Веб-приложение</p>
+          <h3>АгроСервис</h3>
+          <p>Учёт сельхозтехники, заявок на ремонт, регламентов обслуживания и запчастей.</p>
+          <ul class="tags" aria-label="Технологии"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQLite</li></ul>
+          <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/agro-service/README.md">Репозиторий АгроСервис <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project project-small project-blue" data-category="desktop">
+          <p class="project-type">Дипломный проект · WPF</p>
+          <h3>Хлебная база</h3>
+          <p>Учёт приёмки и хранения зерна, лабораторных исследований и услуг. Для сотрудников предусмотрены рабочие панели по ролям.</p>
+          <ul class="tags" aria-label="Технологии"><li>WPF</li><li>EF Core</li><li>SQL Server</li></ul>
+          <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/README.md">Репозиторий Хлебная база <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project project-small project-lavender" data-category="desktop">
+          <p class="project-type">Дипломный проект · WPF</p>
+          <h3>Служба крови</h3>
+          <p>Учёт доноров, донаций, лабораторных исследований и выдачи компонентов крови.</p>
+          <ul class="tags" aria-label="Технологии"><li>WPF</li><li>EF Core</li><li>SQL Server</li></ul>
+          <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/README.md">Репозиторий Служба крови <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <article class="project project-small project-sand" data-category="web">
+          <p class="project-type">Веб-прототип</p>
+          <h3>Семейный</h3>
+          <p>Приёмка и сортировка товаров, контроль качества, учёт брака, уценки и списаний.</p>
+          <ul class="tags" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
+          <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/README.md">Репозиторий Семейный <span aria-hidden="true">↗</span></a>
+        </article>
+
+        <aside class="collections" aria-labelledby="collections-title">
+          <h3 id="collections-title">Ещё на GitHub</h3>
+          <a href="https://github.com/ktoto246/Course-Projects#readme">Курсовые и дипломные работы <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/ktoto246/Sites#readme">Веб-проекты для локального запуска <span aria-hidden="true">↗</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <h2 id="about-title">Обо мне</h2>
+      <div>
+        <p>В проектах работаю с интерфейсом, сервером и базой данных. На GitHub собрал настольные системы учёта, веб-приложения и исходники совместного проекта на Flutter.</p>
+        <a class="button button-light" href="https://github.com/ktoto246">Профиль на GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало <span aria-hidden="true">↑</span></a></footer>
+</body>
+</html>
