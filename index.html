@@ -1,11 +1,18 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Портфолио Кирилла Шепелева. Десктопные, веб- и мобильные проекты на C#, .NET и Flutter.">
-  <meta name="theme-color" content="#faf9f5">
+  <meta name="theme-color" content="#11121a">
   <title>Кирилл Шепелев — портфолио разработчика</title>
+  <script>
+    try {
+      if (localStorage.getItem('portfolio-theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
 </head>
@@ -13,22 +20,27 @@
   <a class="skip" href="#main">К содержимому</a>
   <header class="site-header shell" id="top">
     <a class="brand" href="#top" aria-label="Кирилл Шепелев, начало страницы">КШ<span>.</span></a>
-    <nav aria-label="Навигация по сайту">
+    <nav aria-label="Навигация">
       <a href="#projects">Проекты</a>
       <a href="#about">Обо мне</a>
     </nav>
-    <a class="header-github" href="https://github.com/ktoto246">GitHub <span aria-hidden="true">↗</span></a>
+    <div class="header-actions">
+      <a class="header-github" href="https://github.com/ktoto246">GitHub <span aria-hidden="true">↗</span></a>
+      <button class="theme-toggle" type="button" aria-label="Светлая тема" hidden>
+        <span class="theme-icon" aria-hidden="true"></span><span class="theme-label">Светлая</span>
+      </button>
+    </div>
   </header>
 
   <main id="main" class="shell">
     <section class="hero" aria-labelledby="intro-title">
       <div class="hero-copy">
         <h1 id="intro-title">Кирилл<br>Шепелев<span>.</span></h1>
-        <p>Разрабатываю приложения на C# и .NET. Пишу веб-API на ASP.NET Core, собираю десктоп на WPF и мобильные клиенты на Flutter.</p>
+        <p>Разрабатываю настольные приложения на WPF, веб-сервисы на ASP.NET Core и мобильные клиенты на Flutter.</p>
         <a class="button button-primary" href="#projects">Смотреть проекты <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-art">
-        <img src="assets/developer-studio.webp" alt="Иллюстрация с ретрокомпьютером и цветными клавишами" width="960" height="640" fetchpriority="high">
+        <img src="assets/developer-night.webp" alt="" width="1200" height="800" fetchpriority="high">
       </figure>
     </section>
 
@@ -49,129 +61,62 @@
           <div class="featured-copy">
             <p class="project-type">Дипломный проект · WPF</p>
             <h3 id="inventory-title">Система инвентаризации оборудования</h3>
-            <p>Реестр техники, история перемещений и ремонтов, анализ состояния и затрат. Отчёты можно выгружать в Excel.</p>
-            <ul class="tags" aria-label="Технологии"><li>C#</li><li>.NET 8</li><li>EF Core</li><li>SQL Server</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">О проекте на GitHub <span aria-hidden="true">↗</span></a>
+            <p class="project-stack">C# <span>·</span> .NET 8 <span>·</span> EF Core <span>·</span> SQL Server</p>
+            <a class="button button-outline" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Technical-Equipment-Management/README.md">Посмотреть проект <span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="project-preview project-preview-featured">
-            <a href="assets/projects/inventory.webp" data-preview="Система инвентаризации оборудования" aria-label="Увеличить снимок системы инвентаризации">
-              <img src="assets/projects/inventory.webp" alt="Реестр техники, фильтры и экспорт в Excel" width="1440" height="780">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption><span>Реестр техники · демонстрационные данные</span></figcaption>
-          </figure>
+          <dl class="feature-details">
+            <div><dt>Учёт техники</dt><dd>Реестр оборудования, категории и статусы.</dd></div>
+            <div><dt>История эксплуатации</dt><dd>Перемещения, ремонты и затраты.</dd></div>
+            <div><dt>Отчётность</dt><dd>Анализ состояния и экспорт в Excel.</dd></div>
+          </dl>
         </article>
 
-        <article class="project project-small project-lime" data-category="web">
-          <figure class="project-preview project-preview-small">
-            <a href="assets/projects/agro.webp" data-preview="АгроСервис" aria-label="Увеличить снимок проекта «АгроСервис»">
-              <img src="assets/projects/agro.webp" alt="Обзор заявок, ремонтов и технического обслуживания" width="1440" height="810" loading="lazy">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption>Рабочий обзор · демонстрационные данные</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-type">Веб-приложение</p>
-            <h3>АгроСервис</h3>
-            <p>Учёт сельхозтехники, заявок на ремонт, регламентов обслуживания и запчастей.</p>
-            <ul class="tags" aria-label="Технологии"><li>ASP.NET Core MVC</li><li>EF Core</li><li>SQLite</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/agro-service/README.md">Репозиторий АгроСервис <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project project-row" data-category="web">
+          <div><h3>АгроСервис</h3><p class="project-type">Веб-приложение</p></div>
+          <div><p>Учёт сельхозтехники, ремонтных заявок, обслуживания и запчастей.</p><p class="project-stack">ASP.NET Core MVC <span>·</span> EF Core <span>·</span> SQLite</p></div>
+          <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/agro-service/README.md" aria-label="АгроСервис на GitHub">GitHub <span aria-hidden="true">↗</span></a>
         </article>
 
-        <article class="project project-small project-sand" data-category="web">
-          <figure class="project-preview project-preview-small">
-            <a href="assets/projects/family.webp" data-preview="Семейный" aria-label="Увеличить снимок проекта «Семейный»">
-              <img src="assets/projects/family.webp" alt="Сводка по сортировке и очередь партий на входной контроль" width="1440" height="810" loading="lazy">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption>Сводка по сортировке · демонстрационные данные</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-type">Веб-прототип</p>
-            <h3>Семейный</h3>
-            <p>Приёмка и сортировка товаров, контроль качества, учёт брака, уценки и списаний.</p>
-            <ul class="tags" aria-label="Технологии"><li>React</li><li>TypeScript</li><li>Vite</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/README.md">Репозиторий Семейный <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project project-row" data-category="web">
+          <div><h3>Семейный</h3><p class="project-type">Веб-прототип</p></div>
+          <div><p>Приёмка и сортировка товаров, контроль качества, учёт брака и уценки.</p><p class="project-stack">React <span>·</span> TypeScript <span>·</span> Vite</p></div>
+          <a class="project-link" href="https://github.com/ktoto246/Sites/blob/main/supermarket-sorting/README.md" aria-label="Семейный на GitHub">GitHub <span aria-hidden="true">↗</span></a>
         </article>
 
-        <article class="project project-small project-blue" data-category="desktop">
-          <figure class="project-preview project-preview-small">
-            <a href="assets/projects/grain.webp" data-preview="Хлебная база" aria-label="Увеличить снимок проекта «Хлебная база»">
-              <img src="assets/projects/grain.webp" alt="Форма приёмки и таблица партий зерна" width="1440" height="780" loading="lazy">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption>Партии зерна · демонстрационные данные</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-type">Дипломный проект · WPF</p>
-            <h3>Хлебная база</h3>
-            <p>Учёт приёмки и хранения зерна, лабораторных исследований и услуг. Для сотрудников предусмотрены рабочие панели по ролям.</p>
-            <ul class="tags" aria-label="Технологии"><li>WPF</li><li>EF Core</li><li>SQL Server</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/README.md">Репозиторий Хлебная база <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project project-row" data-category="desktop">
+          <div><h3>Хлебная база</h3><p class="project-type">Дипломный проект</p></div>
+          <div><p>Приёмка и хранение зерна, лабораторные исследования и рабочие панели для сотрудников.</p><p class="project-stack">WPF <span>·</span> EF Core <span>·</span> SQL Server</p></div>
+          <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Grain-Storage-and-Laboratory/README.md" aria-label="Хлебная база на GitHub">GitHub <span aria-hidden="true">↗</span></a>
         </article>
 
-        <article class="project project-small project-lavender" data-category="desktop">
-          <figure class="project-preview project-preview-small">
-            <a href="assets/projects/blood.webp" data-preview="Служба крови" aria-label="Увеличить снимок проекта «Служба крови»">
-              <img src="assets/projects/blood.webp" alt="Таблица компонентов крови и форма выдачи или списания" width="1440" height="780" loading="lazy">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption>Компоненты крови · демонстрационные данные</figcaption>
-          </figure>
-          <div class="project-copy">
-            <p class="project-type">Дипломный проект · WPF</p>
-            <h3>Служба крови</h3>
-            <p>Учёт доноров, донаций, лабораторных исследований и выдачи компонентов крови.</p>
-            <ul class="tags" aria-label="Технологии"><li>WPF</li><li>EF Core</li><li>SQL Server</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/README.md">Репозиторий Служба крови <span aria-hidden="true">↗</span></a>
-          </div>
+        <article class="project project-row" data-category="desktop">
+          <div><h3>Служба крови</h3><p class="project-type">Дипломный проект</p></div>
+          <div><p>Учёт доноров, донаций, лабораторных исследований и выдачи компонентов крови.</p><p class="project-stack">WPF <span>·</span> EF Core <span>·</span> SQL Server</p></div>
+          <a class="project-link" href="https://github.com/ktoto246/Course-Projects/blob/main/WPF/Diploma-Blood-Donation-Service/README.md" aria-label="Служба крови на GitHub">GitHub <span aria-hidden="true">↗</span></a>
         </article>
 
-        <article class="project project-small project-mobile project-peach" data-category="mobile">
-          <div class="project-copy">
-            <p class="project-type">Мобильное приложение</p>
-            <h3>Messenger</h3>
-            <p>Совместная разработка мессенджера с групповыми чатами, локальным кэшем и обменом сообщениями в реальном времени.</p>
-            <ul class="tags" aria-label="Технологии"><li>Flutter</li><li>ASP.NET Core</li><li>SignalR</li></ul>
-            <a class="project-link" href="https://github.com/ktoto246/Messenger#readme">Репозиторий Messenger <span aria-hidden="true">↗</span></a>
-          </div>
-          <figure class="project-preview project-preview-phone">
-            <a href="assets/projects/messenger.webp" data-preview="Messenger" aria-label="Увеличить снимок экрана входа в Messenger">
-              <img src="assets/projects/messenger.webp" alt="Экран входа Messenger с полями почты и пароля" width="690" height="1230" loading="lazy">
-              <span class="preview-action" aria-hidden="true">Увеличить</span>
-            </a>
-            <figcaption>Экран входа</figcaption>
-          </figure>
+        <article class="project project-row" data-category="mobile">
+          <div><h3>Messenger</h3><p class="project-type">Мобильное приложение</p></div>
+          <div><p>Совместная разработка мессенджера с групповыми чатами, обменом сообщениями в реальном времени и локальным кэшем.</p><p class="project-stack">Flutter <span>·</span> ASP.NET Core <span>·</span> SignalR</p></div>
+          <a class="project-link" href="https://github.com/ktoto246/Messenger#readme" aria-label="Messenger на GitHub">GitHub <span aria-hidden="true">↗</span></a>
         </article>
-
-        <aside class="collections" aria-labelledby="collections-title">
-          <h3 id="collections-title">Ещё на GitHub</h3>
-          <a href="https://github.com/ktoto246/Course-Projects#readme">Курсовые и дипломные работы <span aria-hidden="true">↗</span></a>
-          <a href="https://github.com/ktoto246/Sites#readme">Веб-проекты для локального запуска <span aria-hidden="true">↗</span></a>
-        </aside>
       </div>
+
+      <aside class="collections" aria-label="Коллекции проектов на GitHub">
+        <a href="https://github.com/ktoto246/Course-Projects#readme">Курсовые и дипломные работы <span aria-hidden="true">↗</span></a>
+        <a href="https://github.com/ktoto246/Sites#readme">Все веб-проекты <span aria-hidden="true">↗</span></a>
+      </aside>
     </section>
 
     <section class="about" id="about" aria-labelledby="about-title">
       <h2 id="about-title">Обо мне</h2>
       <div>
-        <p>В проектах работаю с интерфейсом, сервером и базой данных. На GitHub собрал настольные системы учёта, веб-приложения и исходники совместного проекта на Flutter.</p>
-        <a class="button button-light" href="https://github.com/ktoto246">Профиль на GitHub <span aria-hidden="true">↗</span></a>
+        <p>В своих проектах работаю с интерфейсом, сервером и базой данных. На GitHub собрал учебные системы учёта, веб-приложения и совместный проект на Flutter.</p>
+        <a class="project-link" href="https://github.com/ktoto246">Мой профиль на GitHub <span aria-hidden="true">↗</span></a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало <span aria-hidden="true">↑</span></a></footer>
-
-  <dialog class="preview-dialog" aria-labelledby="preview-title">
-    <div class="preview-dialog-header">
-      <h2 id="preview-title"></h2>
-      <form method="dialog"><button type="submit" autofocus>Закрыть</button></form>
-    </div>
-    <img alt="">
-  </dialog>
+  <footer class="site-footer shell"><span>Кирилл Шепелев</span><a href="#top">В начало ↑</a></footer>
 </body>
 </html>
